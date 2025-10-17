@@ -1,0 +1,147 @@
+/* styles.css - Estilo tipo "business" para Humnates */
+
+/* Importar una tipografía profesional (Google Fonts) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+:root{
+  --bg:#f5f7fa;           /* fondo general */
+  --card:#ffffff;         /* fondo de la tarjeta */
+  --primary:#0b5f73;      /* color principal (azul/teal oscuro) */
+  --accent:#00a6a6;       /* acento más brillante */
+  --muted:#6b7280;        /* texto secundario */
+  --glass: rgba(11,95,115,0.06);
+  --radius:12px;
+  --max-width:900px;
+}
+
+*{box-sizing:border-box}
+html,body{
+  height:100%;
+  margin:0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, var(--bg) 0%, #eef2f6 100%);
+  color: #0f1724;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Centrar el contenido y limitar ancho */
+.container{
+  max-width: var(--max-width);
+  margin: 48px auto;
+  padding: 28px;
+}
+
+/* Card principal */
+.card{
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 30px rgba(15,23,36,0.08);
+  padding: 32px;
+  display:flex;
+  gap:24px;
+  align-items:flex-start;
+}
+
+/* Área de logo / marca */
+.brand {
+  min-width:108px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-direction:column;
+  text-align:center;
+}
+.brand .logo{
+  width:88px;
+  height:88px;
+  border-radius:18px;
+  background: linear-gradient(135deg,var(--primary),var(--accent));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  font-weight:700;
+  font-size:28px;
+  box-shadow: 0 6px 18px rgba(10,60,70,0.12);
+}
+.brand .name{
+  font-size:14px;
+  color:var(--primary);
+  font-weight:600;
+}
+
+/* Contenido principal */
+.content{
+  flex:1;
+  min-width:0;
+}
+h1{
+  margin:0 0 8px 0;
+  font-size:22px;
+  letter-spacing: -0.2px;
+  color:var(--primary);
+}
+p{
+  margin:10px 0;
+  line-height:1.5;
+  color: #111827;
+}
+
+/* Texto secundario y meta */
+.meta {
+  color:var(--muted);
+  font-size:14px;
+  margin-top:8px;
+}
+
+/* Contact block con botón */
+.contact-row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-top:18px;
+}
+.contact-row a.btn {
+  display:inline-block;
+  padding:10px 16px;
+  border-radius:10px;
+  background:var(--primary);
+  color:white;
+  text-decoration:none;
+  font-weight:600;
+  box-shadow: 0 6px 18px rgba(11,95,115,0.12);
+}
+.contact-row .mailto {
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* Small footer note */
+.footer-note{
+  margin-top:18px;
+  padding-top:14px;
+  border-top:1px dashed #eef2f6;
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* Responsividad */
+@media (max-width:720px){
+  .card{
+    flex-direction:row;
+    gap:16px;
+    padding:20px;
+  }
+  .brand{
+    min-width:72px;
+  }
+  .brand .logo{
+    width:64px;
+    height:64px;
+    font-size:20px;
+    border-radius:12px;
+  }
+  h1{ font-size:18px; }
+  .container{ padding:16px; margin:20px auto; }
+}
